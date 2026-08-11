@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AB Nutrition — Fuel Your Fitness</title>
+<meta name="description" content="AB Nutrition premium fitness supplements and gym products demo store.">
+<style>
+:root{--black:#0b0b0b;--dark:#171717;--red:#e53935;--white:#fff;--muted:#737373;--light:#f5f5f5;--border:#e8e8e8;--green:#15803d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,Arial,sans-serif;background:#fff;color:var(--black);line-height:1.5}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
+a{text-decoration:none;color:inherit}
+.container{width:min(1180px,92%);margin:auto}
+.topbar{background:var(--black);color:#fff;text-align:center;padding:8px;font-size:12px;letter-spacing:.08em}
+.nav{height:76px;border-bottom:1px solid var(--border);background:#fff;display:flex;align-items:center;position:sticky;top:0;z-index:50}
+.nav-inner{display:flex;align-items:center;gap:28px}
+.logo{font-size:24px;font-weight:900;letter-spacing:-1px;white-space:nowrap}.logo span{color:var(--red)}
+.navlinks{display:flex;gap:23px;margin-left:auto;font-size:14px;font-weight:600}.navlinks a:hover{color:var(--red)}
+.nav-actions{display:flex;gap:8px;margin-left:8px}.icon-btn{width:40px;height:40px;border-radius:50%;background:#f7f7f7;position:relative;font-size:18px}.icon-btn:hover{background:#eee}
+.badge{position:absolute;right:-2px;top:-3px;background:var(--red);color:#fff;width:18px;height:18px;border-radius:50%;font-size:10px;display:grid;place-items:center;font-weight:800}
+.menu-btn{display:none}
+.hero{background:linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.55),rgba(0,0,0,.12)),url('https://images.unsplash.com/photo-1581009146145-b5ef050c2e1a?auto=format&fit=crop&w=1800&q=85') center/cover;min-height:600px;color:#fff;display:flex;align-items:center}
+.hero-content{max-width:650px;padding:70px 0}.eyebrow{color:#ff5a56;font-weight:800;letter-spacing:.16em;font-size:13px;margin-bottom:15px}.hero h1{font-size:clamp(48px,7vw,88px);line-height:.95;letter-spacing:-.055em;margin-bottom:24px}.hero p{color:#ddd;font-size:18px;max-width:560px;margin-bottom:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:8px;font-weight:800;font-size:13px;transition:.2s}.btn-primary{background:var(--red);color:#fff}.btn-primary:hover{background:#c92e2a;transform:translateY(-2px)}.btn-dark{background:#fff;color:#111}.btn-dark:hover{transform:translateY(-2px)}.btn-outline{background:#fff;border:1px solid #ddd}.btn-outline:hover{border-color:#111}.btn-small{padding:10px 14px;font-size:12px}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
+.promo{background:var(--red);color:#fff;padding:25px 0}.promo-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}.promo strong{font-size:25px}.promo span{font-size:13px;opacity:.9}
+.section{padding:80px 0}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:30px;gap:20px}.section-title{font-size:36px;letter-spacing:-.04em}.section-sub{color:var(--muted);margin-top:5px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.cat{height:300px;border-radius:16px;overflow:hidden;position:relative;color:#fff;background:#222}.cat img{width:100%;height:100%;object-fit:cover;transition:.5s}.cat:hover img{transform:scale(1.07)}.cat:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.85))}.cat-info{position:absolute;z-index:2;bottom:20px;left:20px;right:20px}.cat-info h3{font-size:24px}.cat-info p{font-size:12px;color:#ddd;margin:4px 0 12px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}.filter{padding:9px 15px;border-radius:99px;background:#f2f2f2;font-size:12px;font-weight:800}.filter.active,.filter:hover{background:var(--black);color:#fff}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.card{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#fff;position:relative;transition:.25s}.card:hover{transform:translateY(-5px);box-shadow:0 12px 30px rgba(0,0,0,.08)}.card-img{height:250px;background:#f7f7f7;position:relative;overflow:hidden}.card-img img{width:100%;height:100%;object-fit:cover;transition:.4s}.card:hover .card-img img{transform:scale(1.05)}.discount{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;border-radius:5px;padding:5px 8px;font-size:10px;font-weight:900}.wish{position:absolute;right:12px;top:12px;width:35px;height:35px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:18px;box-shadow:0 3px 12px #0001}.wish.active{color:var(--red)}.card-body{padding:16px}.brand{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#888;font-weight:800}.card h3{font-size:16px;margin:5px 0 7px;min-height:45px}.rating{font-size:12px;color:#f59e0b;margin-bottom:10px}.rating span{color:#888;margin-left:5px}.price{display:flex;gap:9px;align-items:center;margin-bottom:13px}.sale{font-weight:900;font-size:18px}.mrp{text-decoration:line-through;color:#999;font-size:12px}.card-actions{display:flex;gap:8px}.card-actions .btn{flex:1}
+.goals{background:var(--black);color:#fff}.goal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.goal{padding:28px;border:1px solid #333;border-radius:14px;transition:.2s}.goal:hover{border-color:var(--red);transform:translateY(-4px)}.goal-icon{font-size:30px;margin-bottom:18px}.goal h3{margin-bottom:7px}.goal p{color:#aaa;font-size:13px}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.feature{padding:26px;background:var(--light);border-radius:14px}.feature .fi{font-size:26px}.feature h3{margin:12px 0 5px}.feature p{font-size:13px;color:var(--muted)}
+.deals{background:var(--light)}.deal-banner{background:var(--black);color:#fff;border-radius:20px;padding:45px;display:flex;justify-content:space-between;align-items:center;gap:30px;margin-bottom:30px}.deal-banner h2{font-size:42px;line-height:1}.timer{display:flex;gap:8px}.time{background:#222;padding:12px 14px;border-radius:8px;text-align:center;min-width:58px}.time b{font-size:22px;display:block}.time small{font-size:9px;color:#aaa}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.review{padding:25px;border:1px solid var(--border);border-radius:14px}.review .stars{color:#f59e0b}.review p{margin:14px 0;color:#555;font-size:14px}.review b{font-size:13px}
+.newsletter{background:var(--red);color:#fff}.newsletter-inner{display:flex;justify-content:space-between;align-items:center;gap:30px}.newsletter h2{font-size:32px}.news-form{display:flex;max-width:450px;width:100%}.news-form input{flex:1;padding:14px;border:0;border-radius:7px 0 0 7px;outline:none}.news-form button{border-radius:0 7px 7px 0;background:#111;color:#fff;padding:0 20px;font-weight:800}
+.footer{background:#111;color:#fff;padding:60px 0 25px}.footer-grid{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:40px}.footer h4{margin-bottom:15px}.footer p,.footer a{color:#aaa;font-size:13px;display:block;margin:8px 0}.footer a:hover{color:#fff}.copyright{border-top:1px solid #333;margin-top:40px;padding-top:20px;color:#777;font-size:12px}
+.overlay{position:fixed;inset:0;background:#0008;z-index:100;display:none}.overlay.show{display:block}.drawer{position:absolute;right:0;top:0;height:100%;width:min(440px,94%);background:#fff;padding:25px;overflow:auto;animation:slide .25s ease}.modal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(900px,94%);max-height:90vh;overflow:auto;background:#fff;border-radius:18px;padding:25px;animation:pop .2s ease}.close{position:absolute;right:18px;top:15px;width:35px;height:35px;border-radius:50%;background:#f2f2f2;font-size:20px}
+@keyframes slide{from{transform:translateX(100%)}to{transform:translateX(0)}}@keyframes pop{from{transform:translate(-50%,-48%) scale(.97);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.cart-item{display:flex;gap:12px;padding:15px 0;border-bottom:1px solid var(--border)}.cart-item img{width:75px;height:75px;object-fit:cover;border-radius:8px;background:#f5f5f5}.cart-item h4{font-size:13px}.cart-item .small{font-size:11px;color:#888}.qty{display:flex;align-items:center;gap:8px;margin-top:8px}.qty button{width:24px;height:24px;border-radius:5px;background:#eee}.cart-summary{margin-top:20px;border-top:1px solid var(--border);padding-top:18px}.sumrow{display:flex;justify-content:space-between;margin:9px 0;font-size:13px}.total{font-size:20px;font-weight:900;border-top:1px solid var(--border);padding-top:14px;margin-top:14px}.coupon{display:flex;margin:15px 0}.coupon input{flex:1;border:1px solid #ddd;padding:10px;border-radius:7px 0 0 7px}.coupon button{background:#111;color:#fff;padding:0 15px;border-radius:0 7px 7px 0;font-size:12px;font-weight:800}
+.product-modal{display:grid;grid-template-columns:1fr 1fr;gap:28px}.product-modal img{width:100%;height:430px;object-fit:cover;border-radius:12px;background:#f7f7f7}.product-modal h2{font-size:32px;line-height:1.05;margin:7px 0 10px}.pm-desc{color:#666;font-size:14px;margin:18px 0}.option-label{font-size:11px;text-transform:uppercase;font-weight:900;margin:15px 0 7px}.options{display:flex;gap:7px;flex-wrap:wrap}.option{padding:8px 12px;border:1px solid #ddd;border-radius:7px;background:#fff;font-size:12px}.option.active{border-color:#111;background:#111;color:#fff}.nutrition{margin-top:20px;border:1px solid #eee;border-radius:10px;overflow:hidden}.nutrition div{display:flex;justify-content:space-between;padding:8px 12px;font-size:12px;border-bottom:1px solid #eee}.nutrition div:last-child{border:0}
+.checkout-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:25px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:800}.field input,.field textarea,.field select{padding:11px;border:1px solid #ddd;border-radius:7px;outline:none}.field textarea{min-height:90px;resize:vertical}.pay-options{display:grid;gap:8px}.pay{border:1px solid #ddd;padding:12px;border-radius:8px;font-size:13px}.pay.selected{border:2px solid var(--red)}
+.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%) translateY(100px);background:#111;color:#fff;padding:12px 18px;border-radius:9px;font-size:13px;z-index:300;opacity:0;transition:.3s}.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.empty{text-align:center;padding:60px 20px;color:#777}.empty h3{color:#111;margin-bottom:8px}
+.mobile-search{display:none}.no-results{grid-column:1/-1;text-align:center;padding:50px}
+@media(max-width:900px){.navlinks{display:none}.menu-btn{display:grid}.nav-actions{margin-left:auto}.categories,.products{grid-template-columns:repeat(2,1fr)}.goal-grid,.features{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr 1fr}.reviews{grid-template-columns:1fr}.deal-banner,.newsletter-inner{flex-direction:column;align-items:flex-start}.product-modal,.checkout-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.nav{height:65px}.logo{font-size:20px}.icon-btn{width:36px;height:36px}.hero{min-height:570px}.hero h1{font-size:54px}.hero p{font-size:15px}.section{padding:55px 0}.section-title{font-size:28px}.categories,.products{grid-template-columns:repeat(2,1fr);gap:10px}.cat{height:220px}.cat-info h3{font-size:18px}.card-img{height:180px}.card-body{padding:11px}.card h3{font-size:13px;min-height:40px}.sale{font-size:15px}.card-actions{flex-direction:column}.goal-grid,.features,.footer-grid{grid-template-columns:1fr}.deal-banner{padding:30px 20px}.deal-banner h2{font-size:32px}.timer{width:100%}.time{min-width:0;flex:1}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.product-modal img{height:300px}.modal{padding:18px}.product-modal h2{font-size:25px}.newsletter h2{font-size:26px}.news-form{width:100%}.promo-inner{flex-direction:column;align-items:flex-start}.nav-inner{gap:8px}}
+</style>
+</head>
+<body>
+<div class="topbar">FREE SHIPPING ON ORDERS ABOVE ₹999 • AB NUTRITION</div>
+<header class="nav">
+<div class="container nav-inner">
+<a class="logo" href="#home">AB <span>NUTRITION</span></a>
+<nav class="navlinks">
+<a href="#home">Home</a><a href="#shop">Shop</a><a href="#categories">Categories</a><a href="#deals">Deals</a><a href="#gear">Fitness Gear</a><a href="#about">About</a><a href="#contact">Contact</a>
+</nav>
+<div class="nav-actions">
+<button class="icon-btn" onclick="focusSearch()" title="Search">⌕</button>
+<button class="icon-btn" onclick="openWishlist()" title="Wishlist">♡<span class="badge" id="wishCount">0</span></button>
+<button class="icon-btn" onclick="openCart()" title="Cart">🛒<span class="badge" id="cartCount">0</span></button>
+<button class="icon-btn menu-btn" onclick="toggleMenu()">☰</button>
+</div>
+</div>
+</header>
+
+<main id="home">
+<section class="hero">
+<div class="container"><div class="hero-content">
+<div class="eyebrow">PREMIUM SPORTS NUTRITION</div>
+<h1>FUEL YOUR FITNESS.</h1>
+<p>Discover premium supplements, sports nutrition and fitness essentials designed to power your training journey.</p>
+<div class="hero-buttons"><a href="#shop" class="btn btn-primary">SHOP SUPPLEMENTS →</a><a href="#gear" class="btn btn-dark">EXPLORE FITNESS GEAR</a></div>
+</div></div>
+</section>
+
+<section class="promo"><div class="container promo-inner"><div><strong>LEVEL UP YOUR FITNESS</strong><br><span>Premium products. Better training. Bigger goals.</span></div><a href="#deals" class="btn btn-dark">SHOP UP TO 40% OFF</a></div></section>
+
+<section class="section" id="categories"><div class="container">
+<div class="section-head"><div><h2 class="section-title">SHOP BY CATEGORY</h2><p class="section-sub">Everything you need for your fitness journey.</p></div></div>
+<div class="categories">
+<div class="cat" onclick="setCategory('protein');scrollShop()"><img src="https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&w=800&q=80"><div class="cat-info"><h3>Protein</h3><p>Whey, isolate, gainers & plant protein</p><button class="btn btn-dark btn-small">Shop Now</button></div></div>
+<div class="cat" onclick="setCategory('performance');scrollShop()"><img src="https://images.unsplash.com/photo-1598971639058-fab3c3109a00?auto=format&fit=crop&w=800&q=80"><div class="cat-info"><h3>Performance</h3><p>Creatine, pre-workout, BCAA & EAA</p><button class="btn btn-dark btn-small">Shop Now</button></div></div>
+<div class="cat" onclick="setCategory('wellness');scrollShop()"><img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=800&q=80"><div class="cat-info"><h3>Wellness</h3><p>Vitamins, omega-3 & daily nutrition</p><button class="btn btn-dark btn-small">Shop Now</button></div></div>
+<div class="cat" onclick="setCategory('fitness gear');scrollShop()"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80"><div class="cat-info"><h3>Fitness Gear</h3><p>Training equipment & gym accessories</p><button class="btn btn-dark btn-small">Shop Now</button></div></div>
+</div></div></section>
+
+<section class="section" id="shop"><div class="container">
+<div class="section-head"><div><h2 class="section-title">BEST SELLERS</h2><p class="section-sub" id="resultText">Our most popular fitness essentials.</p></div>
+<select id="sort" onchange="renderProducts()" style="padding:10px;border:1px solid #ddd;border-radius:8px"><option value="featured">Featured</option><option value="priceLow">Price: Low to High</option><option value="priceHigh">Price: High to Low</option><option value="rating">Highest Rated</option><option value="discount">Biggest Discount</option></select></div>
+<div class="mobile-search"><input id="searchInputMobile" placeholder="Search products..." oninput="renderProducts()"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px">
+<input id="searchInput" oninput="renderProducts()" placeholder="Search whey, creatine, gym gear..." style="flex:1;min-width:220px;padding:12px;border:1px solid #ddd;border-radius:8px">
+</div>
+<div class="filters">
+<button class="filter active" data-cat="all" onclick="setCategory('all')">ALL</button>
+<button class="filter" data-cat="protein" onclick="setCategory('protein')">PROTEIN</button>
+<button class="filter" data-cat="performance" onclick="setCategory('performance')">PERFORMANCE</button>
+<button class="filter" data-cat="wellness" onclick="setCategory('wellness')">WELLNESS</button>
+<button class="filter" data-cat="fitness gear" onclick="setCategory('fitness gear')">FITNESS GEAR</button>
+</div>
+<div class="products" id="productGrid"></div>
+</div></section>
+
+<section class="section goals"><div class="container"><div class="section-head"><div><h2 class="section-title">CHOOSE YOUR GOAL</h2><p class="section-sub" style="color:#aaa">Find products for your training focus.</p></div></div>
+<div class="goal-grid">
+<div class="goal" onclick="setCategory('protein');scrollShop()"><div class="goal-icon">💪</div><h3>Muscle Gain</h3><p>Explore protein and nutrition products for your training routine.</p></div>
+<div class="goal" onclick="setCategory('performance');scrollShop()"><div class="goal-icon">⚡</div><h3>Performance</h3><p>Discover products for your workout performance routine.</p></div>
+<div class="goal" onclick="setCategory('wellness');scrollShop()"><div class="goal-icon">🔄</div><h3>Recovery</h3><p>Explore nutrition products for your post-workout routine.</p></div>
+<div class="goal" onclick="setCategory('wellness');scrollShop()"><div class="goal-icon">❤️</div><h3>Daily Wellness</h3><p>Everyday nutrition and wellness essentials.</p></div>
+</div></div></section>
+
+<section class="section deals" id="deals"><div class="container">
+<div class="deal-banner"><div><div class="eyebrow">LIMITED TIME</div><h2>BIG FITNESS DEALS</h2><p style="color:#aaa;margin-top:10px">Save up to 40% on selected products.</p></div><div><div class="timer"><div class="time"><b id="hh">02</b><small>HRS</small></div><div class="time"><b id="mm">15</b><small>MIN</small></div><div class="time"><b id="ss">34</b><small>SEC</small></div></div></div></div>
+<div class="products" id="dealGrid"></div>
+</div></section>
+
+<section class="section" id="gear"><div class="container"><div class="section-head"><div><h2 class="section-title">TRAIN HARD. GEAR UP.</h2><p class="section-sub">Premium gym accessories and training essentials.</p></div><button class="btn btn-primary" onclick="setCategory('fitness gear');scrollShop()">VIEW ALL GEAR</button></div><div class="products" id="gearGrid"></div></div></section>
+
+<section class="section"><div class="container"><div class="section-head"><div><h2 class="section-title">WHY AB NUTRITION</h2><p class="section-sub">A premium shopping experience for fitness enthusiasts.</p></div></div>
+<div class="features"><div class="feature"><div class="fi">🏆</div><h3>Premium Selection</h3><p>Quality-focused fitness and nutrition products.</p></div><div class="feature"><div class="fi">🚚</div><h3>Fast Delivery</h3><p>Reliable delivery experience across India.</p></div><div class="feature"><div class="fi">🔒</div><h3>Secure Shopping</h3><p>Simple and secure checkout experience.</p></div><div class="feature"><div class="fi">💬</div><h3>Fitness Support</h3><p>Helpful product information for your journey.</p></div></div></div></section>
+
+<section class="section" id="about"><div class="container"><div style="max-width:760px"><div class="eyebrow">ABOUT AB NUTRITION</div><h2 class="section-title">YOUR FITNESS. YOUR FUEL.</h2><p style="margin-top:18px;color:#666;font-size:16px">AB Nutrition is a modern fitness nutrition store concept offering supplements, sports nutrition and fitness essentials under one roof. This customer demo showcases how a premium digital storefront can bring products, offers and the shopping experience together.</p></div></div></section>
+
+<section class="section" style="background:#fafafa"><div class="container"><div class="section-head"><div><h2 class="section-title">WHAT CUSTOMERS SAY</h2><p class="section-sub">Demo testimonials for presentation.</p></div></div>
+<div class="reviews"><div class="review"><div class="stars">★★★★★</div><p>"Great product collection and a very premium shopping experience."</p><b>Rahul S.</b></div><div class="review"><div class="stars">★★★★★</div><p>"Everything I need for my workout in one place."</p><b>Akash P.</b></div><div class="review"><div class="stars">★★★★★</div><p>"Clean website and excellent product selection."</p><b>Priya M.</b></div></div></div></section>
+
+<section class="section newsletter"><div class="container newsletter-inner"><div><h2>STAY STRONG. STAY UPDATED.</h2><p>Get product launches, fitness deals and special offers.</p></div><form class="news-form" onsubmit="subscribe(event)"><input type="email" required placeholder="Enter your email"><button>SUBSCRIBE</button></form></div></section>
+
+<section class="section" id="contact"><div class="container"><div class="section-head"><div><h2 class="section-title">GET IN TOUCH</h2><p class="section-sub">Have a question? Send us a message.</p></div></div>
+<form onsubmit="contactSubmit(event)" style="max-width:760px"><div class="form-grid"><div class="field"><label>NAME</label><input required placeholder="Your name"></div><div class="field"><label>EMAIL</label><input type="email" required placeholder="you@example.com"></div><div class="field"><label>PHONE</label><input required placeholder="+91"></div><div class="field"><label>SUBJECT</label><input placeholder="How can we help?"></div><div class="field full"><label>MESSAGE</label><textarea required placeholder="Write your message..."></textarea></div></div><button class="btn btn-primary">SEND MESSAGE</button></form></div></section>
+</main>
+
+<footer class="footer"><div class="container"><div class="footer-grid"><div><div class="logo">AB <span>NUTRITION</span></div><p style="margin-top:12px">Fuel Your Fitness. Build Your Strength.</p><p>Premium sports nutrition and fitness essentials.</p></div><div><h4>SHOP</h4><a href="#shop" onclick="setCategory('protein')">Protein</a><a href="#shop" onclick="setCategory('performance')">Creatine & Performance</a><a href="#shop" onclick="setCategory('wellness')">Wellness</a><a href="#gear">Fitness Gear</a></div><div><h4>SUPPORT</h4><a href="#contact">Contact</a><a href="#">FAQ</a><a href="#">Shipping</a><a href="#">Returns</a></div><div><h4>COMPANY</h4><a href="#about">About</a><a href="#">Privacy</a><a href="#">Terms</a><a href="https://instagram.com" target="_blank">Instagram</a></div></div><div class="copyright">© 2026 AB Nutrition. All Rights Reserved. • Demo website</div></div></footer>
+
+<div class="overlay" id="overlay" onclick="overlayClick(event)"><div id="overlayContent"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const img=(q,w=700)=>`https://images.unsplash.com/${q}?auto=format&fit=crop&w=${w}&q=80`;
+const products=[
+{id:1,name:"AB Whey Protein 2 KG",brand:"AB Nutrition",category:"protein",price:5499,mrp:6499,discount:15,rating:4.8,reviews:128,image:img("photo-1593095948071-474c5cc2989d"),desc:"Premium whey protein demo product with a rich chocolate flavor profile.",flavors:["Chocolate","Vanilla","Cookies & Cream"],sizes:["1 KG","2 KG"],stock:true},
+{id:2,name:"Whey Isolate 1 KG",brand:"ProFit",category:"protein",price:4299,mrp:4999,discount:14,rating:4.7,reviews:94,image:img("photo-1600185365483-26d7a4cc7519"),desc:"Lean protein isolate demo product for a streamlined nutrition routine.",flavors:["Chocolate","Vanilla"],sizes:["500g","1 KG"],stock:true},
+{id:3,name:"Mass Gainer 3 KG",brand:"FitFuel",category:"protein",price:3999,mrp:4999,discount:20,rating:4.6,reviews:87,image:img("photo-1579722821273-0f6c7d44362f"),desc:"High-calorie mass gainer demo product.",flavors:["Chocolate","Mango"],sizes:["2 KG","3 KG"],stock:true},
+{id:4,name:"Plant Protein 1 KG",brand:"GreenFit",category:"protein",price:3299,mrp:3899,discount:15,rating:4.5,reviews:61,image:img("photo-1600185365926-3a2ce3cdb9eb"),desc:"Plant-based protein demo product.",flavors:["Chocolate","Vanilla"],sizes:["500g","1 KG"],stock:true},
+{id:5,name:"Casein Protein 1 KG",brand:"ProFit",category:"protein",price:3799,mrp:4499,discount:16,rating:4.6,reviews:53,image:img("photo-1593095948071-474c5cc2989d"),desc:"Slow-digesting casein protein demo product.",flavors:["Chocolate","Vanilla"],sizes:["1 KG"],stock:true},
+{id:6,name:"Protein Blend 2 KG",brand:"PowerMax",category:"protein",price:4899,mrp:5799,discount:16,rating:4.5,reviews:48,image:img("photo-1600185365483-26d7a4cc7519"),desc:"Multi-source protein blend demo product.",flavors:["Chocolate","Cookies & Cream"],sizes:["1 KG","2 KG"],stock:true},
+{id:7,name:"Chocolate Whey Protein",brand:"FitFuel",category:"protein",price:2999,mrp:3499,discount:14,rating:4.4,reviews:45,image:img("photo-1579722821273-0f6c7d44362f"),desc:"Chocolate whey demo product.",flavors:["Chocolate"],sizes:["1 KG"],stock:true},
+{id:8,name:"Vanilla Whey Protein",brand:"PowerMax",category:"protein",price:3199,mrp:3699,discount:14,rating:4.5,reviews:42,image:img("photo-1593095948071-474c5cc2989d"),desc:"Vanilla whey demo product.",flavors:["Vanilla"],sizes:["1 KG"],stock:true},
+{id:9,name:"Cookies & Cream Protein",brand:"ProFit",category:"protein",price:3399,mrp:3999,discount:15,rating:4.7,reviews:39,image:img("photo-1600185365483-26d7a4cc7519"),desc:"Cookies & cream whey demo product.",flavors:["Cookies & Cream"],sizes:["1 KG"],stock:true},
+{id:10,name:"Premium Whey 500g",brand:"AB Nutrition",category:"protein",price:1799,mrp:2199,discount:18,rating:4.6,reviews:31,image:img("photo-1579722821273-0f6c7d44362f"),desc:"Compact whey demo product.",flavors:["Chocolate","Vanilla"],sizes:["500g"],stock:true},
+{id:11,name:"Creatine Monohydrate 250g",brand:"AB Nutrition",category:"performance",price:1299,mrp:1599,discount:19,rating:4.9,reviews:210,image:img("photo-1598971639058-fab3c3109a00"),desc:"Creatine monohydrate demo product.",flavors:["Unflavored"],sizes:["250g"],stock:true},
+{id:12,name:"Creatine Monohydrate 500g",brand:"PowerMax",category:"performance",price:1999,mrp:2499,discount:20,rating:4.8,reviews:156,image:img("photo-1598971639058-fab3c3109a00"),desc:"Large-size creatine demo product.",flavors:["Unflavored"],sizes:["500g"],stock:true},
+{id:13,name:"Pre Workout 300g",brand:"FitFuel",category:"performance",price:1899,mrp:2399,discount:21,rating:4.6,reviews:119,image:img("photo-1534438327276-14e5300c3a48"),desc:"Pre-workout demo product.",flavors:["Fruit Punch","Blue Raspberry"],sizes:["300g"],stock:true},
+{id:14,name:"BCAA 300g",brand:"ProFit",category:"performance",price:1599,mrp:1999,discount:20,rating:4.5,reviews:74,image:img("photo-1598971639058-fab3c3109a00"),desc:"BCAA demo product.",flavors:["Watermelon","Lemon"],sizes:["300g"],stock:true},
+{id:15,name:"EAA 300g",brand:"PowerMax",category:"performance",price:1799,mrp:2199,discount:18,rating:4.5,reviews:63,image:img("photo-1598971639058-fab3c3109a00"),desc:"EAA demo product.",flavors:["Mango","Lemon"],sizes:["300g"],stock:true},
+{id:16,name:"Glutamine 300g",brand:"AB Nutrition",category:"performance",price:1499,mrp:1899,discount:21,rating:4.6,reviews:58,image:img("photo-1598971639058-fab3c3109a00"),desc:"Glutamine demo product.",flavors:["Unflavored"],sizes:["300g"],stock:true},
+{id:17,name:"L-Carnitine 60 Capsules",brand:"GreenFit",category:"performance",price:999,mrp:1299,discount:23,rating:4.4,reviews:47,image:img("photo-1608571423902-eed4a5ad8108"),desc:"L-Carnitine demo product.",flavors:["Capsules"],sizes:["60 Caps"],stock:true},
+{id:18,name:"Electrolyte Hydration Powder",brand:"FitFuel",category:"performance",price:899,mrp:1199,discount:25,rating:4.5,reviews:41,image:img("photo-1598971639058-fab3c3109a00"),desc:"Electrolyte powder demo product.",flavors:["Orange","Lemon"],sizes:["250g"],stock:true},
+{id:19,name:"Multivitamin 60 Tablets",brand:"GreenFit",category:"wellness",price:799,mrp:999,discount:20,rating:4.5,reviews:88,image:img("photo-1608571423902-eed4a5ad8108"),desc:"Daily multivitamin demo product.",flavors:["Tablets"],sizes:["60 Tabs"],stock:true},
+{id:20,name:"Omega-3 60 Capsules",brand:"GreenFit",category:"wellness",price:1099,mrp:1399,discount:21,rating:4.6,reviews:72,image:img("photo-1608571423902-eed4a5ad8108"),desc:"Omega-3 demo product.",flavors:["Capsules"],sizes:["60 Caps"],stock:true},
+{id:21,name:"Fish Oil 1000mg",brand:"PowerMax",category:"wellness",price:899,mrp:1199,discount:25,rating:4.4,reviews:55,image:img("photo-1608571423902-eed4a5ad8108"),desc:"Fish oil demo product.",flavors:["Capsules"],sizes:["60 Caps"],stock:true},
+{id:22,name:"Daily Wellness Capsules",brand:"AB Nutrition",category:"wellness",price:999,mrp:1299,discount:23,rating:4.5,reviews:36,image:img("photo-1608571423902-eed4a5ad8108"),desc:"Daily wellness demo product.",flavors:["Capsules"],sizes:["60 Caps"],stock:true},
+{id:23,name:"Premium Shaker Bottle",brand:"AB Nutrition",category:"fitness gear",price:599,mrp:799,discount:25,rating:4.8,reviews:181,image:img("photo-1534438327276-14e5300c3a48"),desc:"Premium gym shaker demo product.",flavors:["Black","Red"],sizes:["700ml"],stock:true},
+{id:24,name:"Gym Gloves",brand:"PowerMax",category:"fitness gear",price:699,mrp:999,discount:30,rating:4.6,reviews:143,image:img("photo-1534438327276-14e5300c3a48"),desc:"Training gloves demo product.",flavors:["Black","Red"],sizes:["M","L","XL"],stock:true},
+{id:25,name:"Leather Gym Belt",brand:"PowerMax",category:"fitness gear",price:1299,mrp:1699,discount:24,rating:4.7,reviews:89,image:img("photo-1534438327276-14e5300c3a48"),desc:"Heavy-duty training belt demo product.",flavors:["Black"],sizes:["M","L","XL"],stock:true},
+{id:26,name:"Wrist Wraps",brand:"FitFuel",category:"fitness gear",price:499,mrp:699,discount:29,rating:4.5,reviews:91,image:img("photo-1534438327276-14e5300c3a48"),desc:"Wrist support wraps demo product.",flavors:["Black"],sizes:["One Size"],stock:true},
+{id:27,name:"Lifting Straps",brand:"ProFit",category:"fitness gear",price:449,mrp:599,discount:25,rating:4.5,reviews:66,image:img("photo-1534438327276-14e5300c3a48"),desc:"Lifting straps demo product.",flavors:["Black"],sizes:["One Size"],stock:true},
+{id:28,name:"Resistance Bands Set",brand:"GreenFit",category:"fitness gear",price:899,mrp:1299,discount:31,rating:4.7,reviews:105,image:img("photo-1534438327276-14e5300c3a48"),desc:"Resistance bands demo set.",flavors:["Multi"],sizes:["5 Bands"],stock:true},
+{id:29,name:"Premium Yoga Mat",brand:"GreenFit",category:"fitness gear",price:999,mrp:1399,discount:29,rating:4.6,reviews:74,image:img("photo-1534438327276-14e5300c3a48"),desc:"Yoga mat demo product.",flavors:["Black","Red"],sizes:["6mm"],stock:true},
+{id:30,name:"Skipping Rope",brand:"FitFuel",category:"fitness gear",price:399,mrp:599,discount:33,rating:4.4,reviews:58,image:img("photo-1534438327276-14e5300c3a48"),desc:"Skipping rope demo product.",flavors:["Black"],sizes:["Adjustable"],stock:true},
+{id:31,name:"5 KG Dumbbell Pair",brand:"PowerMax",category:"fitness gear",price:1899,mrp:2399,discount:21,rating:4.7,reviews:62,image:img("photo-1534438327276-14e5300c3a48"),desc:"Dumbbell pair demo product.",flavors:["Black"],sizes:["5 KG Pair"],stock:true},
+{id:32,name:"10 KG Kettlebell",brand:"PowerMax",category:"fitness gear",price:1799,mrp:2299,discount:22,rating:4.6,reviews:51,image:img("photo-1534438327276-14e5300c3a48"),desc:"Kettlebell demo product.",flavors:["Black"],sizes:["10 KG"],stock:true},
+{id:33,name:"Ab Roller",brand:"FitFuel",category:"fitness gear",price:549,mrp:799,discount:31,rating:4.5,reviews:69,image:img("photo-1534438327276-14e5300c3a48"),desc:"Ab roller demo product.",flavors:["Black"],sizes:["Standard"],stock:true},
+{id:34,name:"Push-Up Bars",brand:"ProFit",category:"fitness gear",price:499,mrp:699,discount:29,rating:4.4,reviews:45,image:img("photo-1534438327276-14e5300c3a48"),desc:"Push-up bars demo product.",flavors:["Black"],sizes:["Pair"],stock:true},
+{id:35,name:"Gym Bag",brand:"AB Nutrition",category:"fitness gear",price:1199,mrp:1599,discount:25,rating:4.7,reviews:54,image:img("photo-1534438327276-14e5300c3a48"),desc:"Fitness gym bag demo product.",flavors:["Black"],sizes:["35L"],stock:true},
+{id:36,name:"Foam Roller",brand:"GreenFit",category:"fitness gear",price:799,mrp:1099,discount:27,rating:4.5,reviews:37,image:img("photo-1534438327276-14e5300c3a48"),desc:"Foam roller demo product.",flavors:["Black"],sizes:["45cm"],stock:true},
+{id:37,name:"Protein Cookies",brand:"FitFuel",category:"wellness",price:499,mrp:699,discount:29,rating:4.3,reviews:32,image:img("photo-1593095948071-474c5cc2989d"),desc:"Protein cookie demo snack.",flavors:["Chocolate Chip"],sizes:["6 Pack"],stock:true},
+{id:38,name:"Protein Bars Box",brand:"ProFit",category:"wellness",price:899,mrp:1199,discount:25,rating:4.5,reviews:48,image:img("photo-1593095948071-474c5cc2989d"),desc:"Protein bar demo box.",flavors:["Chocolate","Peanut"],sizes:["12 Bars"],stock:true},
+{id:39,name:"Energy Drink Pack",brand:"PowerMax",category:"performance",price:999,mrp:1299,discount:23,rating:4.4,reviews:35,image:img("photo-1598971639058-fab3c3109a00"),desc:"Fitness energy drink demo pack.",flavors:["Berry","Orange"],sizes:["12 Cans"],stock:true},
+{id:40,name:"Training Duffel Bag",brand:"AB Nutrition",category:"fitness gear",price:1499,mrp:1999,discount:25,rating:4.7,reviews:29,image:img("photo-1534438327276-14e5300c3a48"),desc:"Premium training duffel demo product.",flavors:["Black"],sizes:["40L"],stock:true}
+];
+
+let cart=JSON.parse(localStorage.getItem("ab_cart")||"[]");
+let wishlist=JSON.parse(localStorage.getItem("ab_wishlist")||"[]");
+let currentCategory="all",selectedProduct=null,selectedFlavor="",selectedSize="",coupon=null;
+
+function money(n){return "₹"+n.toLocaleString("en-IN")}
+function save(){localStorage.setItem("ab_cart",JSON.stringify(cart));localStorage.setItem("ab_wishlist",JSON.stringify(wishlist));updateCounts()}
+function updateCounts(){document.getElementById("cartCount").textContent=cart.reduce((a,b)=>a+b.qty,0);document.getElementById("wishCount").textContent=wishlist.length}
+function stars(r){return "★★★★★".slice(0,Math.round(r))+"<span>"+r+" ("+(selectedProduct?selectedProduct.reviews:"")+")</span>"}
+function card(p){
+ const wished=wishlist.includes(p.id);
+ return `<article class="card"><div class="card-img"><img src="${p.image}" alt="${p.name}" onerror="this.src='https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=700&q=80'"><span class="discount">${p.discount}% OFF</span><button class="wish ${wished?'active':''}" onclick="event.stopPropagation();toggleWish(${p.id})">${wished?'♥':'♡'}</button></div><div class="card-body"><div class="brand">${p.brand}</div><h3>${p.name}</h3><div class="rating">★★★★★ <span>${p.rating} (${p.reviews})</span></div><div class="price"><span class="sale">${money(p.price)}</span><span class="mrp">${money(p.mrp)}</span></div><div class="card-actions"><button class="btn btn-outline btn-small" onclick="openProduct(${p.id})">VIEW</button><button class="btn btn-primary btn-small" onclick="quickAdd(${p.id})">ADD TO CART</button></div></div></article>`
+}
+function filtered(){
+ let arr=[...products];
+ const q=(document.getElementById("searchInput")?.value||document.getElementById("searchInputMobile")?.value||"").toLowerCase();
+ if(currentCategory!=="all")arr=arr.filter(p=>p.category===currentCategory);
+ if(q)arr=arr.filter(p=>(p.name+" "+p.brand+" "+p.category).toLowerCase().includes(q));
+ const s=document.getElementById("sort")?.value||"featured";
+ if(s==="priceLow")arr.sort((a,b)=>a.price-b.price);
+ if(s==="priceHigh")arr.sort((a,b)=>b.price-a.price);
+ if(s==="rating")arr.sort((a,b)=>b.rating-a.rating);
+ if(s==="discount")arr.sort((a,b)=>b.discount-a.discount);
+ return arr;
+}
+function renderProducts(){
+ const arr=filtered(); document.getElementById("productGrid").innerHTML=arr.length?arr.map(card).join(""):`<div class="no-results"><h3>No Products Found</h3><p>Try another search or category.</p></div>`;
+ document.getElementById("resultText").textContent=`${arr.length} products found`;
+ document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.cat===currentCategory));
+}
+function setCategory(c){currentCategory=c;renderProducts()}
+function scrollShop(){setTimeout(()=>document.getElementById("shop").scrollIntoView({behavior:"smooth"}),30)}
+function openProduct(id){
+ selectedProduct=products.find(p=>p.id===id); selectedFlavor=selectedProduct.flavors[0];selectedSize=selectedProduct.sizes[0];
+ document.getElementById("overlayContent").innerHTML=`<div class="modal"><button class="close" onclick="closeOverlay()">×</button><div class="product-modal"><div><img src="${selectedProduct.image}" onerror="this.src='https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=700&q=80'"></div><div><div class="brand">${selectedProduct.brand}</div><h2>${selectedProduct.name}</h2><div class="rating">★★★★★ <span>${selectedProduct.rating} (${selectedProduct.reviews} reviews)</span></div><div class="price"><span class="sale">${money(selectedProduct.price)}</span><span class="mrp">${money(selectedProduct.mrp)}</span><span class="discount">${selectedProduct.discount}% OFF</span></div><p class="pm-desc">${selectedProduct.desc}</p><div class="option-label">Flavor</div><div class="options">${selectedProduct.flavors.map(x=>`<button class="option ${x===selectedFlavor?'active':''}" onclick="selectFlavor('${x}')">${x}</button>`).join("")}</div><div class="option-label">Size</div><div class="options">${selectedProduct.sizes.map(x=>`<button class="option ${x===selectedSize?'active':''}" onclick="selectSize('${x}')">${x}</button>`).join("")}</div><div class="option-label">Quantity</div><div class="qty"><button onclick="changeModalQty(-1)">−</button><b id="modalQty">1</b><button onclick="changeModalQty(1)">+</button></div><div style="display:flex;gap:8px;margin-top:20px"><button class="btn btn-primary" style="flex:1" onclick="addSelected()">ADD TO CART</button><button class="btn btn-outline" onclick="toggleWish(${selectedProduct.id});openProduct(${selectedProduct.id})">♡</button></div><div class="nutrition"><div><span>Calories</span><b>120 kcal</b></div><div><span>Protein</span><b>24g</b></div><div><span>Carbohydrates</span><b>4g</b></div><div><span>Fat</span><b>2g</b></div></div><p style="font-size:10px;color:#999;margin-top:10px">Demo nutrition information. Always follow the actual product label.</p></div></div></div>`;
+ document.getElementById("overlay").classList.add("show");window.modalQty=1;
+}
+function selectFlavor(x){selectedFlavor=x;openProduct(selectedProduct.id)}
+function selectSize(x){selectedSize=x;openProduct(selectedProduct.id)}
+function changeModalQty(n){window.modalQty=Math.max(1,(window.modalQty||1)+n);document.getElementById("modalQty").textContent=window.modalQty}
+function addSelected(){for(let i=0;i<(window.modalQty||1);i++)addToCart(selectedProduct.id,selectedFlavor,selectedSize,false);showToast("✓ Added to cart");closeOverlay();openCart()}
+function quickAdd(id){let p=products.find(x=>x.id===id);addToCart(id,p.flavors[0],p.sizes[0],true)}
+function addToCart(id,flavor,size,toast=true){
+ let item=cart.find(x=>x.id===id&&x.flavor===flavor&&x.size===size);
+ if(item)item.qty++;else cart.push({id,flavor,size,qty:1});save();if(toast)showToast("✓ Added to cart")
+}
+function toggleWish(id){let i=wishlist.indexOf(id);if(i>-1){wishlist.splice(i,1);showToast("♡ Removed from wishlist")}else{wishlist.push(id);showToast("♥ Added to wishlist")}save();renderProducts()}
+function openCart(){
+ document.getElementById("overlayContent").innerHTML=`<div class="drawer"><button class="close" onclick="closeOverlay()">×</button><h2>Your Cart</h2><p style="color:#888;font-size:12px;margin:5px 0 10px">${cart.reduce((a,b)=>a+b.qty,0)} items</p><div id="cartItems"></div><div id="cartSummary"></div></div>`;
+ document.getElementById("overlay").classList.add("show");renderCart()
+}
+function renderCart(){
+ const el=document.getElementById("cartItems");if(!el)return;
+ if(!cart.length){el.innerHTML=`<div class="empty"><div style="font-size:45px">🛒</div><h3>Your Cart Is Empty</h3><p>Add some fitness essentials to get started.</p><button class="btn btn-primary" onclick="closeOverlay();scrollShop()">CONTINUE SHOPPING</button></div>`;document.getElementById("cartSummary").innerHTML="";return}
+ el.innerHTML=cart.map((x,i)=>{let p=products.find(y=>y.id===x.id);return `<div class="cart-item"><img src="${p.image}"><div style="flex:1"><h4>${p.name}</h4><div class="small">${x.flavor} • ${x.size}</div><b>${money(p.price)}</b><div class="qty"><button onclick="changeQty(${i},-1)">−</button><span>${x.qty}</span><button onclick="changeQty(${i},1)">+</button><button onclick="removeCart(${i})" style="margin-left:auto;color:#d33;background:none">Remove</button></div></div></div>`}).join("");
+ let subtotal=cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0),discount=coupon?Math.round(subtotal*coupon/100):0,total=subtotal-discount;
+ document.getElementById("cartSummary").innerHTML=`<div class="cart-summary"><div class="coupon"><input id="couponInput" placeholder="Coupon code"><button onclick="applyCoupon()">APPLY</button></div>${coupon?`<p style="font-size:12px;color:${'#15803d'}">✓ ${coupon}% coupon applied</p>`:""}<div class="sumrow"><span>Subtotal</span><b>${money(subtotal)}</b></div><div class="sumrow"><span>Discount</span><b>-${money(discount)}</b></div><div class="sumrow"><span>Shipping</span><b style="color:#15803d">FREE</b></div><div class="sumrow total"><span>Total</span><span>${money(total)}</span></div><button class="btn btn-primary" style="width:100%;margin-top:15px" onclick="openCheckout()">CHECKOUT</button></div>`;
+}
+function changeQty(i,n){cart[i].qty=Math.max(1,cart[i].qty+n);save();renderCart()}
+function removeCart(i){cart.splice(i,1);save();renderCart();showToast("Removed from cart")}
+function applyCoupon(){let v=(document.getElementById("couponInput")?.value||"").trim().toUpperCase();if(v==="AB10")coupon=10;else if(v==="FIT20")coupon=20;else{showToast("Invalid coupon");return}renderCart();showToast(`✓ ${coupon}% coupon applied`)}
+function openWishlist(){
+ const arr=wishlist.map(id=>products.find(p=>p.id===id)).filter(Boolean);
+ document.getElementById("overlayContent").innerHTML=`<div class="drawer"><button class="close" onclick="closeOverlay()">×</button><h2>Wishlist</h2><div style="margin-top:20px">${arr.length?arr.map(p=>`<div class="cart-item"><img src="${p.image}"><div style="flex:1"><h4>${p.name}</h4><div class="small">${p.brand}</div><b>${money(p.price)}</b><div style="margin-top:8px"><button class="btn btn-primary btn-small" onclick="quickAdd(${p.id})">ADD TO CART</button> <button class="btn btn-outline btn-small" onclick="toggleWish(${p.id});openWishlist()">Remove</button></div></div></div>`).join(""):`<div class="empty"><div style="font-size:45px">♡</div><h3>Your Wishlist Is Empty</h3><p>Save products you love for later.</p></div>`}</div></div>`;
+ document.getElementById("overlay").classList.add("show")
+}
+function openCheckout(){
+ if(!cart.length){showToast("Your cart is empty");return}
+ let subtotal=cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0),discount=coupon?Math.round(subtotal*coupon/100):0,total=subtotal-discount;
+ document.getElementById("overlayContent").innerHTML=`<div class="modal"><button class="close" onclick="closeOverlay()">×</button><h2 style="margin-bottom:20px">Checkout</h2><div class="checkout-grid"><form onsubmit="placeOrder(event)"><div class="form-grid"><div class="field"><label>FULL NAME</label><input id="name" required placeholder="Your name"></div><div class="field"><label>MOBILE</label><input required placeholder="+91 98765 43210"></div><div class="field"><label>EMAIL</label><input type="email" required placeholder="you@example.com"></div><div class="field"><label>PINCODE</label><input required placeholder="443102"></div><div class="field full"><label>ADDRESS</label><textarea id="address" required placeholder="House no., street, area"></textarea></div><div class="field"><label>CITY</label><input required placeholder="Malkapur"></div><div class="field"><label>STATE</label><input required placeholder="Maharashtra"></div></div><div class="option-label">PAYMENT METHOD</div><div class="pay-options"><label class="pay selected"><input type="radio" name="pay" value="UPI" checked> UPI</label><label class="pay"><input type="radio" name="pay" value="Card"> Credit / Debit Card</label><label class="pay"><input type="radio" name="pay" value="COD"> Cash on Delivery</label></div><button class="btn btn-primary" style="width:100%;margin-top:20px">PLACE DEMO ORDER</button></form><div style="background:#f7f7f7;border-radius:12px;padding:18px;height:max-content"><h3>Order Summary</h3>${cart.map(x=>{let p=products.find(p=>p.id===x.id);return `<div class="sumrow"><span>${p.name} × ${x.qty}</span><b>${money(p.price*x.qty)}</b></div>`}).join("")}<div class="sumrow"><span>Discount</span><b>-${money(discount)}</b></div><div class="sumrow total"><span>Total</span><span>${money(total)}</span></div></div></div></div>`;
+ document.getElementById("overlay").classList.add("show")
+}
+function placeOrder(e){e.preventDefault();let name=document.getElementById("name").value,address=document.getElementById("address").value,pay=document.querySelector('input[name="pay"]:checked').value;let total=cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0);total-=coupon?Math.round(total*coupon/100):0;let id="ABN-"+Date.now().toString().slice(-6);let orders=JSON.parse(localStorage.getItem("ab_orders")||"[]");orders.push({id,name,total,pay,address,date:new Date().toLocaleDateString()});localStorage.setItem("ab_orders",JSON.stringify(orders));cart=[];coupon=null;save();document.getElementById("overlayContent").innerHTML=`<div class="modal" style="text-align:center;padding:55px 25px"><div style="width:70px;height:70px;border-radius:50%;background:#dcfce7;color:#15803d;display:grid;place-items:center;font-size:35px;margin:0 auto 20px">✓</div><h2>ORDER PLACED SUCCESSFULLY!</h2><p style="color:#777;margin:10px 0 25px">Thank you for shopping with AB Nutrition.</p><div style="background:#f7f7f7;padding:18px;border-radius:10px;text-align:left;max-width:420px;margin:auto"><div class="sumrow"><span>Order ID</span><b>${id}</b></div><div class="sumrow"><span>Customer</span><b>${name}</b></div><div class="sumrow"><span>Total</span><b>${money(total)}</b></div><div class="sumrow"><span>Payment</span><b>${pay}</b></div><div class="sumrow"><span>Address</span><b>${address}</b></div></div><button class="btn btn-primary" style="margin-top:25px" onclick="closeOverlay();scrollShop()">CONTINUE SHOPPING</button></div>`;showToast("✓ Demo order placed")}
+function closeOverlay(){document.getElementById("overlay").classList.remove("show");document.getElementById("overlayContent").innerHTML=""}
+function overlayClick(e){if(e.target.id==="overlay")closeOverlay()}
+function showToast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove("show"),2200)}
+function focusSearch(){document.getElementById("shop").scrollIntoView({behavior:"smooth"});setTimeout(()=>document.getElementById("searchInput").focus(),500)}
+function toggleMenu(){document.querySelector(".navlinks").style.display=document.querySelector(".navlinks").style.display==="flex"?"":"flex";document.querySelector(".navlinks").style.position="absolute";document.querySelector(".navlinks").style.top="65px";document.querySelector(".navlinks").style.left="0";document.querySelector(".navlinks").style.right="0";document.querySelector(".navlinks").style.background="#fff";document.querySelector(".navlinks").style.padding="20px";document.querySelector(".navlinks").style.flexDirection="column"}
+function subscribe(e){e.preventDefault();showToast("✓ You're subscribed!");e.target.reset()}
+function contactSubmit(e){e.preventDefault();showToast("✓ Message submitted successfully!");e.target.reset()}
+function renderExtras(){document.getElementById("dealGrid").innerHTML=products.filter(p=>p.discount>=25).slice(0,4).map(card).join("");document.getElementById("gearGrid").innerHTML=products.filter(p=>p.category==="fitness gear").slice(0,4).map(card).join("")}
+let end=Date.now()+((2*60*60+15*60+34)*1000);function timer(){let d=Math.max(0,end-Date.now()),s=Math.floor(d/1000),h=Math.floor(s/3600);s%=3600;let m=Math.floor(s/60);s%=60;document.getElementById("hh").textContent=String(h).padStart(2,"0");document.getElementById("mm").textContent=String(m).padStart(2,"0");document.getElementById("ss").textContent=String(s).padStart(2,"0")}setInterval(timer,1000);
+renderProducts();renderExtras();updateCounts();
+</script>
+</body>
+</html>
